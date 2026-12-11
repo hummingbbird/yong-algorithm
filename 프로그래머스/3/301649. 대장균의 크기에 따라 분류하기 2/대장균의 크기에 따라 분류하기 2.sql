@@ -1,0 +1,9 @@
+SELECT A.ID, (CASE 
+              WHEN A.CD > 0 AND A.CD <= 0.25 THEN "LOW"
+              WHEN A.CD > 0.25 AND A.CD <= 0.5 THEN "MEDIUM"
+              WHEN A.CD > 0.5 AND A.CD <= 0.75 THEN "HIGH"
+              ELSE "CRITICAL"
+              END
+             ) AS COLONY_NAME
+FROM (SELECT ID, CUME_DIST() OVER (ORDER BY SIZE_OF_COLONY) AS CD FROM ECOLI_DATA) AS A
+ORDER BY ID
